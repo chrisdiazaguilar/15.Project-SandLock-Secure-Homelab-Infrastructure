@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-27 — Downstream IPv4 household isolation
+- Reconciled all nine VLAN names against OPNsense interface assignments. The previous labels for tags 10, 20, 70 and 80 were incomplete or stale.
+- Completed the IPv4 test pass on eight VLANs (tags 10–80). Verified DNS to OPNsense and outbound HTTPS from the test client. Confirmed household-bound ICMP drops in the firewall logs. The isolation check sampled traffic to one household IPv4 destination.
+- Verified the logged household block loads ahead of the broad allow on the interfaces reviewed after editing. On IoT, checking the live PF order caught a discrepancy with the GUI order before Apply.
+- MANAGEMENT (99) passed gateway ping, DNS and HTTPS reachability to the OPNsense GUI on TCP 443. The remote desktop path reached the Dell RDP prompt. Authentication and the MANAGEMENT household policy remain open. See the [current checkpoint](docs/roadmap/next-steps.md).
+
 ## 2026-11-19 — OPNsense network audit and verified pre-migration backup
 - Verified all nine OPNsense VLANs (10–80, 99) active with parent `igb2`; WAN `igb1` default route via `10.255.255.1`. Dell VLAN 99 `eno2.99` connectivity to `192.168.99.1` passed.
 - Confirmed PF enabled, Unbound listening on 53, and Dnsmasq running on UDP 67 and TCP/UDP 53053 with configured DHCP ranges for nine VLANs and legacy LAN.
