@@ -1,15 +1,17 @@
 # VLAN and addressing reference
 
-| VLAN | Name / status | Gateway |
-|---|---|---|
-| 10 | Defined; label to confirm | Verify |
-| 20 | Test / validation | Verify |
-| 30 | STORAGE | Verify |
-| 40 | WIFI-USERS | Verify |
-| 50 | SECURITY | Verify |
-| 60 | IOT | Verify |
-| 70 | Defined; label to confirm | Verify |
-| 80 | Defined; label to confirm | Verify |
-| 99 | MANAGEMENT | OPNsense 192.168.99.1/24; DHCP configured |
+These names were read from the OPNsense assignments on November 27, 2026. Each interface uses parent `igb2`.
 
-The older upstream management network was 192.168.0.0/24. Do not confuse temporary upstream DHCP addresses with final VLAN 99 addresses. Verify all other subnets, scopes, DHCP and firewall policies live rather than guessing.
+| VLAN | OPNsense assignment | Interface | IPv4 test status |
+|---|---|---|---|
+| 10 | SERVERS | `vlan02` | DNS, HTTPS egress and household ICMP block checked. |
+| 20 | WORKSTATIONS | `vlan03` | DNS, HTTPS egress and household ICMP block checked. |
+| 30 | STORAGE | `vlan04` | DNS, HTTPS egress and household ICMP block checked. |
+| 40 | WIFIUSERS | `vlan05` | DNS, HTTPS egress and household ICMP block checked. |
+| 50 | SECURITY | `vlan06` | DNS, HTTPS egress and household ICMP block checked. |
+| 60 | IOT | `vlan07` | DNS, HTTPS egress and household ICMP block checked. |
+| 70 | LAB | `vlan08` | DNS, HTTPS egress and household ICMP block checked. |
+| 80 | ACCESSPOINTS | `vlan09` | DNS, HTTPS egress and household ICMP block checked. |
+| 99 | MANAGEMENT | `vlan01` | Gateway, DNS and web GUI reachability passed. Household policy pending. |
+
+See the [current checkpoint](../roadmap/next-steps.md) for remaining validation.
