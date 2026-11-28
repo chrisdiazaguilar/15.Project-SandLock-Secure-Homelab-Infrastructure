@@ -1,6 +1,14 @@
 # Next steps
 
-## Current checkpoint — November 19, 2026 (OPNsense audit; household isolation not applied)
+## Current checkpoint — November 27, 2026
+
+Eight of nine VLANs completed the downstream IPv4 test pass. See [VLAN assignments](../network/vlans-and-addressing.md) and the [changelog](../../CHANGELOG.md#2026-11-27--downstream-ipv4-household-isolation).
+
+1. Verify a fresh OPNsense GUI login from MANAGEMENT. Gateway ping, DNS and TCP 443 web reachability passed. Off-site RDP reached the test client's authentication prompt through the SSH jump host. A successful RDP sign-in remains unverified.
+2. Confirm whether MANAGEMENT needs to reach any household device before deciding on a block or a narrow exception. Preserve its SandLock admin access and verify a recovery path before applying the change remotely.
+3. Continue with the remaining LAN addressing, DHCP lease, IPv6, and end-to-end switch/TAP checks. Proxmox, PBS and NAS hardware work remains pending.
+
+## Historical checkpoint — November 19, 2026 (OPNsense audit; household isolation not applied)
 
 **Verified:** Cisco ISR ZBF/NAT and OPNsense IPv4 DNS/HTTPS tests succeeded earlier; Cisco startup save and zone readback confirmed (reboot persistence not tested). OPNsense default route uses `10.255.255.1` via WAN `igb1`; trunk `igb2` is active at 1 Gbps. Nine VLAN interfaces (IDs 10–80, 99) are active and parented to `igb2`. Dell management `eno2.99` (`192.168.99.10/24`) reaches OPNsense `192.168.99.1` by tagged VLAN 99, independently of Dell Wi-Fi. PF enabled; Unbound listening on port 53 and Dnsmasq on UDP 67 and TCP/UDP 53053. Dnsmasq active config: `/usr/local/etc/dnsmasq.conf`, with ranges for nine VLANs and old LAN.
 
