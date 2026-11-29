@@ -1,12 +1,13 @@
 # Next steps
 
-## Current checkpoint — November 27, 2026
+## Current checkpoint — November 28, 2026
 
-Eight of nine VLANs completed the downstream IPv4 test pass. See [VLAN assignments](../network/vlans-and-addressing.md) and the [changelog](../../CHANGELOG.md#2026-11-27--downstream-ipv4-household-isolation).
+The Cisco ISR and OPNsense core IPv4 configuration is operational. See the [VLAN 99 validation record](../../CHANGELOG.md#2026-11-28--management-household-isolation-verified) and [VLAN assignments](../network/vlans-and-addressing.md).
 
-1. Verify a fresh OPNsense GUI login from MANAGEMENT. Gateway ping, DNS and TCP 443 web reachability passed. Off-site RDP reached the test client's authentication prompt through the SSH jump host. A successful RDP sign-in remains unverified.
-2. Confirm whether MANAGEMENT needs to reach any household device before deciding on a block or a narrow exception. Preserve its SandLock admin access and verify a recovery path before applying the change remotely.
-3. Continue with the remaining LAN addressing, DHCP lease, IPv6, and end-to-end switch/TAP checks. Proxmox, PBS and NAS hardware work remains pending.
+1. Validate the Catalyst trunk and intended client ports through the Seneca TAP. Check DHCP leases, gateway, DNS, and expected connectivity from actual access ports. Confirm the TAP sees the expected traffic.
+2. Verify the permanent VLAN 99 management path and a recovery method before retiring the temporary jump host.
+3. Review IPv6 behavior, the legacy LAN subnet overlap, and unsolicited inbound traffic. Verify Cisco configuration persistence at the next planned reboot and save final configuration backups.
+4. Proxmox, PBS, and NAS hardware work remains pending.
 
 ## Historical checkpoint — November 19, 2026 (OPNsense audit; household isolation not applied)
 
